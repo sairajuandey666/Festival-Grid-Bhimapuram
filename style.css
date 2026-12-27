@@ -1,0 +1,826 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+:root {
+    --gold: #ffc45c;
+    --gold-light: #ffe5a0;
+    --orange: #ff8a24;
+    --deep: #100b20;
+    --white: #fff8eb;
+    --border: rgba(255,190,83,.65);
+    --glass: rgba(18,12,29,.92);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+    font-family: 'Poppins', sans-serif;
+    color: var(--white);
+    background: #080817;
+}
+
+body {
+    overflow: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    color: inherit;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ================= 3D BACKGROUND ================= */
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#game-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+}
+
+/* ================= HEADER ================= */
+
+#game-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 68px;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    background: linear-gradient(
+        180deg,
+        rgba(8,7,19,.95),
+        rgba(8,7,19,.55)
+    );
+    border-bottom: 1px solid rgba(255,190,83,.2);
+}
+
+.game-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    font-size: 30px;
+}
+
+.game-brand h2 {
+    margin: 0;
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--gold-light);
+}
+
+.game-brand p {
+    margin: 2px 0 0;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #d6b77b;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.header-button {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(25,20,35,.8);
+    font-size: 17px;
+}
+
+.header-button:hover {
+    background: rgba(255,160,40,.25);
+}
+
+/* ================= ALL SCREENS ================= */
+
+.screen {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 85px 25px 45px;
+    background: rgba(5,5,17,.68);
+    backdrop-filter: blur(5px);
+}
+
+.screen h1,
+.screen h2,
+.screen h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold-light);
+}
+
+.screen p {
+    color: #f2dfc3;
+    line-height: 1.7;
+}
+
+/* ================= WELCOME PAGE ================= */
+
+#welcome-screen {
+    display: block;
+    padding: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5,8,22,.88) 0%,
+            rgba(5,8,22,.72) 48%,
+            rgba(5,8,22,.45) 100%
+        );
+}
+
+.welcome-content {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 125px 0 75px 4%;
+}
+
+/* Left side welcome text */
+
+.welcome-small-title {
+    margin: 0 0 20px;
+    color: #f7dfb3;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.main-title {
+    width: 58%;
+    margin: 0;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(35px, 4.2vw, 65px);
+    line-height: 1.13;
+    letter-spacing: 2px;
+    color: #ffe5a0;
+    text-shadow: 0 0 25px rgba(255,170,50,.35);
+}
+
+.main-title span {
+    display: block;
+    margin-top: 7px;
+    font-size: .47em;
+    letter-spacing: 3px;
+    line-height: 1.4;
+}
+
+.title-decoration {
+    margin: 18px 0 25px;
+    font-size: 24px;
+}
+
+.hometown-heading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 24px;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(24px, 3vw, 39px);
+    color: var(--gold-light);
+}
+
+.hometown-name {
+    color: #ffca67;
+}
+
+.welcome-mission {
+    width: 55%;
+    max-width: 690px;
+    margin: 0 0 25px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #f4e5d0;
+}
+
+.primary-button {
+    min-width: 210px;
+    margin-top: 12px;
+    padding: 15px 25px;
+    border: 1px solid #ffe1a0;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#ffb12e,#e66b18);
+    color: #321506;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    box-shadow: 0 0 24px rgba(255,145,34,.35);
+    transition: .25s ease;
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 32px rgba(255,180,65,.7);
+}
+
+.secondary-button {
+    padding: 11px 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(255,170,60,.1);
+    color: var(--gold-light);
+}
+
+/* Language selection */
+
+.language-selection {
+    margin-top: 23px;
+}
+
+.language-selection p {
+    margin-bottom: 10px;
+}
+
+.language-options {
+    display: flex;
+    gap: 10px;
+}
+
+.language-button {
+    padding: 11px 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(255,255,255,.07);
+    color: white;
+}
+
+.language-button.active,
+.language-button:hover {
+    background: rgba(255,164,49,.25);
+    border-color: var(--gold);
+}
+
+.welcome-footer {
+    margin-top: 24px;
+    font-size: 14px;
+}
+
+/* ================= GAME SELECTION ================= */
+
+.welcome-features {
+    position: absolute;
+    top: 50%;
+    right: 4%;
+    transform: translateY(-50%);
+    width: min(390px, 35%);
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 13px;
+    z-index: 40;
+}
+
+.features-title {
+    grid-column: 1 / -1;
+    margin: 0 0 7px;
+    text-align: center;
+    font-family: 'Cinzel',serif;
+    font-size: 17px;
+    letter-spacing: 1.5px;
+    color: var(--gold-light);
+}
+
+.welcome-feature {
+    min-width: 0;
+    min-height: 130px;
+    padding: 14px 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid rgba(255,205,110,.8);
+    border-radius: 15px;
+    background: rgba(9,32,61,.96);
+    color: white;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,.35);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.welcome-feature:hover {
+    transform: translateY(-5px);
+    border-color: #fff0b0;
+    box-shadow: 0 0 25px rgba(255,190,70,.35);
+}
+
+.feature-icon {
+    font-size: 27px;
+}
+
+.welcome-feature h3 {
+    margin: 3px 0;
+    font-family: 'Poppins',sans-serif;
+    font-size: 12px;
+    color: #ffdc8a;
+}
+
+.welcome-feature p {
+    margin: 2px 0;
+    font-size: 10px;
+    color: #f4dfc1;
+}
+
+.welcome-feature span:last-child {
+    margin-top: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.finale-feature {
+    grid-column: 1 / -1;
+    min-height: 105px;
+}
+
+/* ================= MISSION / ACTIVITY CARDS ================= */
+
+.mission-card,
+.activity-card,
+.celebration-content {
+    position: relative;
+    width: min(650px,95%);
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        rgba(44,22,36,.97),
+        rgba(13,13,31,.98)
+    );
+    box-shadow: 0 0 35px rgba(255,153,42,.17);
+    text-align: center;
+}
+
+.activity-card {
+    width: min(760px,95%);
+}
+
+.mission-icon {
+    font-size: 42px;
+}
+
+.mission-label {
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.mission-hint {
+    margin: 20px 0;
+    color: var(--gold-light);
+}
+
+/* ================= GAMEPLAY ================= */
+
+#gameplay-ui {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+#gameplay-ui button {
+    pointer-events: auto;
+}
+
+.mission-hud {
+    position: absolute;
+    top: 80px;
+    right: 20px;
+    max-width: 300px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--glass);
+}
+
+#diya-counter {
+    position: absolute;
+    top: 82px;
+    left: 22px;
+    padding: 13px 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--glass);
+    color: var(--gold-light);
+    font-weight: 700;
+}
+
+#diya-count {
+    font-size: 22px;
+    color: #ffca61;
+}
+
+#interaction-prompt {
+    position: absolute;
+    left: 50%;
+    bottom: 95px;
+    transform: translateX(-50%);
+    padding: 13px 24px;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    background: rgba(28,14,10,.9);
+    color: var(--gold-light);
+}
+
+#game-crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    font-size: 22px;
+}
+
+#player-hand-container {
+    position: absolute;
+    right: 4%;
+    bottom: 0;
+    width: 190px;
+    height: 260px;
+    pointer-events: none;
+}
+
+#lighting-stick {
+    position: absolute;
+    right: 75px;
+    bottom: 95px;
+    width: 9px;
+    height: 145px;
+    background: linear-gradient(#fff2a3,#ff9a23);
+    border-radius: 10px;
+    transform: rotate(-22deg);
+    box-shadow: 0 0 18px #ff9a23;
+}
+
+#player-hand {
+    display: none !important;
+}
+
+#movement-guide {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    padding: 8px 15px;
+    background: rgba(15,12,23,.85);
+    border: 1px solid rgba(255,190,83,.35);
+    border-radius: 9px;
+    font-size: 11px;
+    color: #f5d8a2;
+}
+
+/* ================= COMPLETION ================= */
+
+#mission-complete-message {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    padding: 25px;
+    border: 1px solid var(--gold);
+    border-radius: 18px;
+    background: rgba(35,17,25,.95);
+    color: var(--gold-light);
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255,171,50,.35);
+}
+
+/* ================= RANGOLI ================= */
+
+.rangoli-patterns,
+.rangoli-palette,
+.firework-selection,
+.activity-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.pattern-button,
+.firework-button {
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(255,255,255,.07);
+    color: white;
+}
+
+.pattern-button.active,
+.firework-button.active {
+    background: rgba(255,160,40,.3);
+    border-color: var(--gold);
+}
+
+.rangoli-drawing-area {
+    width: 100%;
+    margin: 15px auto;
+}
+
+#rangoli-canvas {
+    display: block;
+    width: 100%;
+    height: 360px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: #25152d;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.colour-button {
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+/* ================= FIREWORKS ================= */
+
+#fireworks-display {
+    position: relative;
+    min-height: 220px;
+    margin: 20px 0;
+    overflow: hidden;
+    border-radius: 18px;
+    background: linear-gradient(#080d27,#301329);
+}
+
+#fireworks-canvas {
+    display: block;
+    width: 100%;
+    height: 240px;
+}
+
+/* ================= BLACKOUT ================= */
+
+#blackout-screen {
+    background: #000;
+}
+
+/* ================= RESTORATION ================= */
+
+#connection-game-area {
+    min-height: 190px;
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: rgba(10,20,35,.8);
+}
+
+/* ================= CELEBRATION ================= */
+
+#celebration-screen {
+    background: radial-gradient(
+        circle,
+        rgba(255,155,45,.2),
+        rgba(4,5,18,.94)
+    );
+}
+
+#celebration-screen h1 {
+    font-size: clamp(35px,7vw,65px);
+    color: #ffcf69;
+    text-shadow: 0 0 15px #ff941f,0 0 35px #ff941f;
+}
+
+/* ================= BACK HOME ================= */
+
+.back-home-button {
+    position: fixed;
+    top: 82px;
+    left: 20px;
+    z-index: 1000;
+    padding: 11px 20px;
+    background: #3b251b;
+    color: #ffe0a0;
+    border: 1px solid #e9b957;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.back-home-button:hover {
+    background: #805024;
+}
+
+/* ================= NOTIFICATIONS ================= */
+
+#game-notification {
+    position: fixed;
+    z-index: 200;
+    left: 50%;
+    top: 80px;
+    transform: translateX(-50%);
+    padding: 13px 22px;
+    max-width: 90%;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    background: rgba(29,15,23,.95);
+    color: var(--gold-light);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(255,155,30,.25);
+}
+
+#game-notification:empty,
+#game-notification.hidden {
+    display: none !important;
+}
+
+/* ================= FOOTER ================= */
+
+#game-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 7px;
+    z-index: 5;
+    text-align: center;
+    font-size: 10px;
+    color: rgba(255,230,190,.6);
+    pointer-events: none;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1000px) {
+
+    body {
+        overflow-y: auto;
+    }
+
+    #welcome-screen {
+        overflow-y: auto;
+    }
+
+    .welcome-content {
+        padding: 105px 25px 35px;
+    }
+
+    .main-title,
+    .welcome-mission {
+        width: 100%;
+    }
+
+    .welcome-features {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+        width: min(600px,100%);
+        margin: 35px auto 20px;
+    }
+
+    .welcome-footer {
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    #game-header {
+        height: 58px;
+        padding: 0 12px;
+    }
+
+    .game-brand h2 {
+        font-size: 14px;
+    }
+
+    .game-brand p {
+        font-size: 8px;
+    }
+
+    .brand-icon {
+        font-size: 23px;
+    }
+
+    .welcome-content {
+        padding: 95px 18px 35px;
+    }
+
+    .main-title {
+        font-size: 35px;
+    }
+
+    .main-title span {
+        font-size: 15px;
+    }
+
+    .hometown-heading {
+        font-size: 25px;
+    }
+
+    .welcome-mission {
+        font-size: 13px;
+    }
+
+    .welcome-features {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 9px;
+    }
+
+    .welcome-feature {
+        min-height: 115px;
+        padding: 10px 5px;
+    }
+
+    .welcome-feature h3 {
+        font-size: 11px;
+    }
+
+    .welcome-feature p {
+        font-size: 9px;
+    }
+
+    .features-title {
+        font-size: 14px;
+    }
+
+    .mission-card,
+    .activity-card,
+    .celebration-content {
+        padding: 23px 15px;
+    }
+
+    #rangoli-canvas {
+        height: 280px;
+    }
+
+    #diya-counter {
+        top: 65px;
+        left: 10px;
+        padding: 9px 12px;
+    }
+
+    #movement-guide {
+        font-size: 9px;
+    }
+}
+/* Move Game Controls to the right side */
+
+#movement-guide {
+    position: fixed !important;
+    right: 25px !important;
+    bottom: 35px !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    z-index: 100 !important;
+    width: 230px;
+    margin: 0 !important;
+}
+/* Move Back to Home button slightly downward */
+
+.back-home-button {
+    top: 85px !important;
+    left: 20px !important;
+    z-index: 1000 !important;
+}
+/* Remove the unwanted small empty button */
+button:empty {
+    display: none !important;
+}
+/* Hide empty notification box */
+#game-notification:empty {
+    display: none !important;
+}

@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Festival Grid | The Magic of Diwali</title>
+
+    <meta name="description"
+        content="Experience the magic of Diwali in Bhimapuram, a first-person 3D festival adventure.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main id="game-container">
+
+    <!-- 3D WORLD -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HEADER -->
+    <header id="game-header">
+
+        <div class="game-brand">
+            <span class="brand-icon">🪔</span>
+
+            <div>
+                <h2>FESTIVAL GRID</h2>
+                <p>THE MAGIC OF DIWALI</p>
+            </div>
+        </div>
+
+        <div class="header-actions">
+
+            <button id="sound-toggle"
+                class="header-button"
+                aria-label="Toggle sound">
+                🔊
+            </button>
+
+            <button id="fullscreen-button"
+                class="header-button"
+                aria-label="Fullscreen">
+                ⛶
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= WELCOME SCREEN ================= -->
+
+    <section id="welcome-screen" class="screen welcome-screen">
+
+        <div class="welcome-content">
+
+            <p class="welcome-small-title" data-i18n="festivalWelcome">
+                A FESTIVAL OF LIGHT AND HAPPINESS
+            </p>
+
+            <h1 class="main-title">
+                FESTIVAL GRID
+                <span>THE MAGIC OF DIWALI</span>
+            </h1>
+
+            <div class="title-decoration">✨ 🪔 ✨</div>
+
+            <h2 class="hometown-heading">
+                <span data-i18n="welcomeTo">Welcome to</span>
+                <span class="hometown-name">BHIMAPURAM</span>
+            </h2>
+
+            <p class="welcome-mission" data-i18n="welcomeMission">
+                Your first mission: Light the diya beside your home
+                and bring the magic of Diwali to Bhimapuram!
+            </p>
+
+            <button id="enter-hometown-button" class="primary-button">
+                <span data-i18n="enterBhimapuram">Enter Bhimapuram</span>
+                <span>→</span>
+            </button>
+
+
+            <!-- LANGUAGE SELECTION -->
+
+            <div class="language-selection">
+
+                <p data-i18n="selectLanguage">
+                    Select your language
+                </p>
+
+                <div class="language-options">
+
+                    <button class="language-button active"
+                        data-language="en">
+                        🇬🇧 English
+                    </button>
+
+                    <button class="language-button"
+                        data-language="hi">
+                        🇮🇳 हिंदी
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p class="welcome-footer" data-i18n="welcomeFooter">
+                Your hometown is waiting to shine!
+            </p>
+
+
+            <!-- ================= GAME SELECTION ================= -->
+
+            <div class="welcome-features">
+
+                <h2 class="features-title">
+                    CHOOSE YOUR DIWALI GAME
+                </h2>
+
+                <button class="welcome-feature"
+                    data-open-game="diyas">
+
+                    <span class="feature-icon">🪔</span>
+
+                    <h3 class="feature-light-diyas">
+                        Light the Diyas
+                    </h3>
+
+                    <p>Light 15 beautiful diyas</p>
+
+                    <span>PLAY NOW →</span>
+
+                </button>
+
+
+                <button class="welcome-feature"
+                    data-open-game="rangoli">
+
+                    <span class="feature-icon">🌸</span>
+
+                    <h3 class="feature-rangoli">
+                        Rangoli Creator
+                    </h3>
+
+                    <p>Create colourful designs</p>
+
+                    <span>PLAY NOW →</span>
+
+                </button>
+
+
+                <button class="welcome-feature"
+                    data-open-game="crackers">
+
+                    <span class="feature-icon">🎆</span>
+
+                    <h3 class="feature-crackers">
+                        Digital Crackers
+                    </h3>
+
+                    <p>Launch virtual fireworks</p>
+
+                    <span>PLAY NOW →</span>
+
+                </button>
+
+
+                <button class="welcome-feature"
+                    data-open-game="powercut">
+
+                    <span class="feature-icon">⚡</span>
+
+                    <h3 class="feature-power-cut">
+                        Power Cut Challenge
+                    </h3>
+
+                    <p>Face the sudden blackout</p>
+
+                    <span>PLAY NOW →</span>
+
+                </button>
+
+
+                <button class="welcome-feature finale-feature"
+                    data-open-game="restoration">
+
+                    <span class="feature-icon">✨</span>
+
+                    <h3 class="feature-grand-finale">
+                        Restore Power & Grand Finale
+                    </h3>
+
+                    <p>Bring light back to Bhimapuram</p>
+
+                    <span>PLAY NOW →</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FIRST MISSION SCREEN ================= -->
+
+    <section id="first-mission-screen"
+        class="screen mission-screen hidden">
+
+        <div class="mission-card">
+
+            <div class="mission-icon">🪔</div>
+
+            <p class="mission-label" data-i18n="firstMission">
+                YOUR FIRST MISSION
+            </p>
+
+            <h2 data-i18n="lightFirstDiya">
+                Light Your First Diya
+            </h2>
+
+            <p data-i18n="firstDiyaInstructions">
+                A beautiful little diya is waiting beside your home.
+                Walk towards it and light it to begin the celebration.
+            </p>
+
+            <div class="mission-hint">
+                👆
+                <span data-i18n="holdToLight">
+                    Click the diya to light it.
+                </span>
+            </div>
+
+            <button id="begin-first-mission" class="primary-button">
+                <span data-i18n="startExploring">Start Exploring</span>
+                →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FIRST-PERSON GAMEPLAY ================= -->
+
+    <section id="gameplay-ui" class="hidden">
+
+        <div class="mission-hud">
+
+            <div class="mission-hud-top">
+                <span id="current-mission-number">MISSION 01</span>
+                <span id="current-mission-name">Light the Diyas</span>
+            </div>
+
+            <p id="mission-description" data-i18n="walkToDiya">
+                Walk towards the diyas in Bhimapuram.
+            </p>
+
+        </div>
+
+
+        <div id="diya-counter" class="diya-counter">
+            🪔
+            <span id="diya-count">0</span>
+            <span>/ 15</span>
+        </div>
+
+
+        <div id="interaction-prompt" class="interaction-prompt hidden">
+            <span class="interaction-key">CLICK</span>
+            <span id="interaction-text">Light Diya</span>
+        </div>
+
+
+        <div id="game-crosshair">+</div>
+
+
+        <!-- GLOWING LIGHTING STICK -->
+
+        <div id="player-hand-container">
+
+            <div id="lighting-stick">
+                <div class="stick-flame"></div>
+            </div>
+
+            <div id="player-hand">✊</div>
+
+        </div>
+
+
+        <!-- MOVEMENT INSTRUCTIONS -->
+
+        <div id="movement-guide">
+
+            <div class="keyboard-keys">
+                <span>W</span>
+                <span>A</span>
+                <span>S</span>
+                <span>D</span>
+            </div>
+
+            <small data-i18n="moveInstruction">
+                Move around
+            </small>
+
+            <span class="mouse-icon">🖱️</span>
+
+            <small data-i18n="lookInstruction">
+                Look around
+            </small>
+
+        </div>
+
+
+        <div id="mission-complete-message" class="mission-complete hidden">
+
+            <span>✨</span>
+
+            <h2 id="completion-title">Beautiful!</h2>
+
+            <p id="completion-description">
+                You have brought light to your home.
+            </p>
+
+            <button id="next-mission-button" class="primary-button">
+                <span data-i18n="nextMission">Back to Home</span>
+                →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= NEIGHBOURHOOD SCREEN ================= -->
+
+    <section id="neighbourhood-screen"
+        class="screen mission-screen hidden">
+
+        <div class="mission-card">
+
+            <div class="mission-icon">🪔</div>
+
+            <p class="mission-label" data-i18n="missionTwo">
+                MISSION 02
+            </p>
+
+            <h2 data-i18n="lightNeighbourhood">
+                Light Up Your Street
+            </h2>
+
+            <p data-i18n="neighbourhoodDescription">
+                Explore Bhimapuram and light the 15 special diyas
+                around your home and street.
+            </p>
+
+            <div class="large-diya-counter">
+                <span id="neighbourhood-diya-count">0</span>
+                <span>/ 15</span>
+            </div>
+
+            <button id="start-neighbourhood-mission" class="primary-button">
+                <span data-i18n="continueExploring">
+                    Continue Exploring
+                </span>
+                →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= RANGOLI CREATOR ================= -->
+
+    <section id="rangoli-screen"
+        class="screen activity-screen hidden">
+
+        <div class="activity-card">
+
+            <p class="mission-label" data-i18n="missionThree">
+                RANGOLI CREATOR
+            </p>
+
+            <h2 data-i18n="rangoliTitle">
+                Create Your Rangoli
+            </h2>
+
+            <p data-i18n="rangoliDescription">
+                Decorate the entrance of your home with a beautiful rangoli.
+            </p>
+
+            <h3 data-i18n="choosePattern">
+                Choose a Pattern
+            </h3>
+
+
+            <div class="rangoli-patterns">
+
+                <button class="pattern-button active"
+                    data-pattern="flower">
+                    🌸 Flower
+                </button>
+
+                <button class="pattern-button"
+                    data-pattern="mandala">
+                    ✺ Mandala
+                </button>
+
+                <button class="pattern-button"
+                    data-pattern="star">
+                    ✳ Star
+                </button>
+
+            </div>
+
+
+            <div class="rangoli-drawing-area">
+                <canvas id="rangoli-canvas"></canvas>
+            </div>
+
+
+            <h3 data-i18n="chooseColour">
+                Choose Your Colour
+            </h3>
+
+
+            <div class="rangoli-palette">
+
+                <button class="colour-button"
+                    data-colour="#ff477e"
+                    style="background:#ff477e">
+                </button>
+
+                <button class="colour-button"
+                    data-colour="#ffbd45"
+                    style="background:#ffbd45">
+                </button>
+
+                <button class="colour-button"
+                    data-colour="#43c6ac"
+                    style="background:#43c6ac">
+                </button>
+
+                <button class="colour-button"
+                    data-colour="#8975e8"
+                    style="background:#8975e8">
+                </button>
+
+                <button class="colour-button"
+                    data-colour="#ffffff"
+                    style="background:#ffffff">
+                </button>
+
+                <button class="colour-button"
+                    data-colour="#ff783e"
+                    style="background:#ff783e">
+                </button>
+
+            </div>
+
+
+            <div class="activity-actions">
+
+                <button id="clear-rangoli"
+                    class="secondary-button"
+                    data-i18n="clear">
+                    Clear
+                </button>
+
+                <button id="complete-rangoli"
+                    class="primary-button">
+                    <span data-i18n="finishRangoli">
+                        Complete Rangoli
+                    </span>
+                    →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DIGITAL CRACKERS ================= -->
+
+    <section id="fireworks-screen"
+        class="screen activity-screen hidden">
+
+        <div class="activity-card">
+
+            <p class="mission-label" data-i18n="missionFour">
+                DIGITAL CRACKERS
+            </p>
+
+            <h2 data-i18n="fireworksTitle">
+                Celebrate with Fireworks!
+            </h2>
+
+            <p data-i18n="fireworksDescription">
+                Choose your favourite virtual fireworks and celebrate
+                in front of your home.
+            </p>
+
+
+            <div class="firework-selection">
+
+                <button class="firework-button active"
+                    data-firework="sparkler">
+                    ✨ <span data-i18n="sparkler">Sparkler</span>
+                </button>
+
+                <button class="firework-button"
+                    data-firework="fountain">
+                    🎇 <span data-i18n="fountain">Fountain</span>
+                </button>
+
+                <button class="firework-button"
+                    data-firework="rocket">
+                    🚀 <span data-i18n="rocket">Rocket</span>
+                </button>
+
+                <button class="firework-button"
+                    data-firework="skyburst">
+                    🎆 <span data-i18n="skyBurst">Sky Burst</span>
+                </button>
+
+            </div>
+
+
+            <div id="fireworks-display">
+                <canvas id="fireworks-canvas"></canvas>
+            </div>
+
+
+            <button id="launch-firework" class="primary-button">
+                <span data-i18n="launchFirework">
+                    Launch Fireworks
+                </span>
+                🎆
+            </button>
+
+
+            <button id="continue-to-blackout"
+                class="secondary-button">
+                <span data-i18n="continue">
+                    Back to Home
+                </span>
+                →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= POWER CUT CHALLENGE ================= -->
+
+    <section id="blackout-screen"
+        class="screen mission-screen hidden">
+
+        <div class="mission-card blackout-card">
+
+            <div class="mission-icon">⚡</div>
+
+            <p class="mission-label" data-i18n="unexpectedEvent">
+                UNEXPECTED EVENT
+            </p>
+
+            <h2 data-i18n="blackoutTitle">
+                Oh No! A Sudden Blackout!
+            </h2>
+
+            <p data-i18n="blackoutDescription">
+                All the lights in Bhimapuram have suddenly gone off.
+                Can you restore the festival lights?
+            </p>
+
+            <button id="begin-restoration" class="primary-button">
+                <span data-i18n="restorePower">
+                    Restore the Power
+                </span>
+                ⚡
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= RESTORE POWER ================= -->
+
+    <section id="restoration-screen"
+        class="screen mission-screen hidden">
+
+        <div class="mission-card">
+
+            <div class="mission-icon">🔌</div>
+
+            <p class="mission-label" data-i18n="finalMission">
+                POWER RESTORATION CHALLENGE
+            </p>
+
+            <h2 data-i18n="restoreLightsTitle">
+                Bring Back the Lights!
+            </h2>
+
+            <p data-i18n="restoreLightsDescription">
+                Follow the visible electrical connections and connect
+                the lights to restore Bhimapuram.
+            </p>
+
+            <div id="connection-game-area"></div>
+
+            <button id="finish-restoration" class="primary-button">
+                <span data-i18n="restoreNow">
+                    Restore the Lights
+                </span>
+                →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= GRAND FINALE ================= -->
+
+    <section id="celebration-screen"
+        class="screen celebration-screen hidden">
+
+        <div class="celebration-content">
+
+            <div class="celebration-symbols">
+                🪔 ✨ 🎆
+            </div>
+
+            <p class="mission-label" data-i18n="missionCompleted">
+                MISSION COMPLETED
+            </p>
+
+            <h1 data-i18n="happyDiwali">
+                HAPPY DIWALI!
+            </h1>
+
+            <h2 data-i18n="bhimapuramGlowing">
+                Bhimapuram Is Glowing Again!
+            </h2>
+
+            <p data-i18n="celebrationDescription">
+                You brought light, happiness and celebration
+                back to your beautiful hometown.
+            </p>
+
+            <button id="play-again" class="primary-button">
+                <span data-i18n="celebrateAgain">
+                    Back to Home
+                </span>
+                ↻
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= NOTIFICATIONS ================= -->
+
+    <div id="game-notification"
+        class="game-notification"
+        role="status"
+        aria-live="polite">
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer id="game-footer">
+
+        <span>🪔</span>
+
+        <span data-i18n="footerText">
+            Made with the spirit of Diwali
+        </span>
+
+        <span>✨</span>
+
+    </footer>
+
+</main>
+
+
+<!-- GAME LOGIC -->
+<script type="module" src="game.js"></script>
+
+</body>
+</html>
+<audio id="background-music"
+       src="assets/sounds/diwali-background.wav"
+       loop
+       preload="auto">
+</audio>
